@@ -1,0 +1,12 @@
+<p>inventory works!</p>
+@if(loading()){
+<p>Cargando inventario</p>
+
+}@else if(errormsg()){
+<p>{{errormsg()}}</p>
+<button type="button" (click)="loadProducts()">Reintentar</button>
+}@else{ @for(item of products(); track item.id){
+<div><strong>{{ item.name }}</strong> — Stock: {{ item.stock }} — ${{ item.price }}</div>
+} @empty {
+<p>No hay productos registrados todavía.</p>
+} }
