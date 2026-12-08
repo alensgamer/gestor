@@ -1,9 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
-export class Login {}
+export class Login {
+  private authService = inject(Auth);
+  private router = inject(Router);
+
+  email = '';
+  password = '';
+  errorMsg = signal<string | null>(null);
+  loading = signal<Boolean>(false);
+
+  onSubmit() {
+    this.loading.set(true);
+    this.errorMsg.set(null);
+
+    this.authService.login(this.email.trim(), this.password).subscribe({
+      next: () => {
+        this.loading.set(false);
+        this.router.navigate(['/home']);
+      },
+      error: (err: Error) => {
+        this.errorMsg.set(err.message);
+        this.loading.set(false);
+      }
+    })
+  }
+
+
+}
