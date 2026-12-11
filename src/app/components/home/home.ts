@@ -15,6 +15,8 @@ export class Home {
   exit() {
     this.logOutService.logout();
     this.router.navigate(['login']);
-
+  }
+  move() {
+    this.router.navigate(['inventory'])
   }
 }

@@ -27,6 +27,7 @@ export class InventoryComponent implements OnInit{
     this.inventoryService.getProducts().subscribe({
       next: (data) => {
         this.products.set(data);
+        console.log(data)
         this.loading.set(false);
       },
       error: (err: Error) => {
@@ -35,4 +36,9 @@ export class InventoryComponent implements OnInit{
       }
     })
   }
+
+  Post() {
+
+  }
+
 }
