@@ -33,6 +33,8 @@ export class Login {
       }
     })
   }
-
+  createAccount() {
+    this.router.navigate(['/createAccount'])
+  }
 
 }

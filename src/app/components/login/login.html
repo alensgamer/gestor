@@ -11,4 +11,7 @@
   }
 
   <button type="submit" [disabled]="loading()"> {{loading() ? 'Validando...' : 'Iniciar secion' }} </button>
+  <br><br><br>
+  <button type="button" (click)="createAccount()">Crear nuevo usuario</button>
+
 </form>
