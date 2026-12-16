@@ -2,13 +2,8 @@ import { Service } from '@angular/core';
 import { Injectable, inject, signal } from '@angular/core';//para poder hacer inyecciones y poder realisar post, get y etc.
 import { HttpClient } from '@angular/common/http';//para poder realizar peticiones http
 import { Observable, throwError, catchError, map } from 'rxjs'; //para manejo de errores
+import { User } from '../models/user.model';
 
-export interface User {
-  id: number | string;
-  password?: string;//no recuerdo para que sirve le signo de interrogacion
-  email: string
-  name?: string
-}
 
 @Injectable({providedIn:'root'})
 export class Auth {
@@ -29,6 +24,15 @@ export class Auth {
     } catch {
       return null; //si no lo logra lo regresa como null
     }
+  }
+
+  createUser(user: User): Observable<User> {
+    return this.http.post<User>(this.apiUrl, user).pipe(
+      catchError((err) => {
+        console.error('error en POST /users', err);
+        return throwError(() => new Error('No se pudo hacer el post del usuario.'));
+      })
+    )
   }
 
   private hasSession():boolean {
@@ -73,4 +77,5 @@ export class Auth {
     this.currentUser.set(null);//el usuario actual lo defino como null
     this.isAutenticaded.set(false);//la bandera la cambio a falsa
   }
+
 }

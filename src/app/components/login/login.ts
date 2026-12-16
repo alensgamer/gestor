@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../services/auth';
 import { Router } from '@angular/router';
@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
-export class Login {
+export class Login implements OnInit{
   private authService = inject(Auth);
   private router = inject(Router);
 
@@ -17,6 +17,11 @@ export class Login {
   password = '';
   errorMsg = signal<string | null>(null);
   loading = signal<Boolean>(false);
+
+  ngOnInit(): void {
+    this.authService.logout();
+  }
+
 
   onSubmit() {
     this.loading.set(true);
