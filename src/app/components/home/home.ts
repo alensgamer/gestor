@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Auth } from '../../services/auth';
 
@@ -8,9 +8,15 @@ import { Auth } from '../../services/auth';
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {
+export class Home implements OnInit{
+  ngOnInit(): void {
+
+    this.user.set(this.logOutService.currentUser()?.name)
+  }
   private router = inject(Router);
   private logOutService = inject(Auth);
+
+  user = signal<string | undefined>(undefined)
 
   exit() {
     this.logOutService.logout();
