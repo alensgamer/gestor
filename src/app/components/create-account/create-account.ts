@@ -63,7 +63,10 @@ export class CreateAccount implements OnInit{
       console.log('no se puede')
       this.errorMsg.set('Correo Incorrecto o Contraseñas no coinciden.')
     }
+  }
 
+  return() {
+    this.router.navigate(['login'])
   }
 
 
