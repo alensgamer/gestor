@@ -1,19 +1,34 @@
-<p>inventory works!</p>
-@if(loading()){
-<p>Cargando inventario</p>
+<div class="card card-wide">
+  <h2>Inventario de Productos</h2>
 
-}@else if(errormsg()){
-<p>{{errormsg()}}</p>
-<button type="button" (click)="loadProducts()">Reintentar</button>
-}@else{ @for(item of products(); track item.id){
-<div><strong>{{ item.name }}</strong> — Stock: {{ item.stock }} — ${{ item.price }}</div>
-} @empty {
-<p>No hay productos registrados todavía.</p>
-} }
+  @if(loading()){
+    <div class="text-center" style="padding: 2rem; color: var(--text-muted);">
+      <p>Cargando inventario...</p>
+    </div>
+  } @else if(errormsg()){
+    <div class="error-alert">{{errormsg()}}</div>
+    <div class="text-center mt-4">
+      <button type="button" class="btn btn-primary" (click)="loadProducts()">Reintentar</button>
+    </div>
+  } @else {
+    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+      @for(item of products(); track item.id){
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+          <div>
+            <strong style="font-size: var(--font-size-lg); color: var(--text-main);">{{ item.name }}</strong>
+          </div>
+          <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <span style="font-size: var(--font-size-sm); color: var(--text-muted);">Stock: <strong>{{ item.stock }}</strong></span>
+            <span style="font-weight: 700; color: var(--primary-color);">${{ item.price }}</span>
+          </div>
+        </div>
+      } @empty {
+        <p class="text-center" style="color: var(--text-muted); padding: 2rem;">No hay productos registrados todavía.</p>
+      }
+    </div>
+  }
 
-<p>-----------------</p>
-
-
-<form (ngSubmit)="Post()">
-  <label for=""></label>
-</form>
+  <div class="mt-4 text-center">
+    <a routerLink="/home" class="btn btn-secondary" style="text-decoration: none;">Volver al Inicio</a>
+  </div>
+</div>
